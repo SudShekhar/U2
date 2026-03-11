@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+.env.local
+
+# Build output
+dist/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+
+# Submission ZIPs
+*.zip
+
+# Test artifacts
+coverage/
+.nyc_output/
+
+# Any file that may contain secrets
+secrets.js
+secrets.json
+private.js

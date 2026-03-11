@@ -1,0 +1,19 @@
+:root {
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  --bg-panel: #ffffff;
+  --bg-content: #f7f7f5;
+  --bg-hover: #efefed;
+  --text-primary: #1a1a1a;
+  --text-secondary: #6b6b6b;
+  --text-tertiary: #9ca3af;
+  --border-subtle: #e8e8e5;
+  --border-default: #d4d4d1;
+  --accent: #4a6cf7;
+  --accent-subtle: #eef1fe;
+  --accent-hover: #3a5ce6;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-full: 999px;
+  --shadow-panel: 0 4px 16px rgba(0, 0, 0, 0.08);
+}

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>U2</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 320px;
+        overflow: hidden;
+        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        background: #ffffff;
+        color: #0f0f0f;
+      }
+      body {
+        padding: 16px;
+        padding-bottom: 8px;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+      .brand__icon {
+        display: inline-flex;
+        color: #3a5bd9 !important;
+      }
+      .version {
+        margin-left: 8px;
+        font-size: 0.68rem;
+        color: #ccc;
+        font-weight: 400;
+      }
+      .status-card {
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+      }
+      .status-card--warning {
+        background: #fff8f0;
+        border: 1px solid #f5d9b0;
+      }
+      .status-card--ok {
+        background: #f0faf4;
+        border: 1px solid #b0dfc0;
+      }
+      .status-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        font-size: 0.85rem;
+      }
+      .status-card--warning .status-title {
+        color: #b05c00;
+      }
+      .status-card--ok .status-title {
+        color: #1a7a3c;
+      }
+      .status-sub {
+        margin-top: 6px;
+        color: #999;
+        font-size: 0.75rem;
+        line-height: 1.45;
+      }
+      .stats-row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .stat-tile {
+        background: #f7f8fc;
+        border-radius: 10px;
+        padding: 10px 14px;
+        flex: 1;
+        text-align: center;
+        border-top: 3px solid #3a5bd9;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+      }
+      .stat-value {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #0f0f0f;
+        line-height: 1.1;
+      }
+      .stat-label {
+        font-size: 0.68rem;
+        color: #aaa;
+        margin-top: 2px;
+      }
+      .actions {
+        display: grid;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .btn {
+        width: 100%;
+        border-radius: 10px;
+        padding: 11px;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+      .btn--primary {
+        background: #0f0f0f;
+        color: #fff;
+        border: none;
+        font-weight: 600;
+      }
+      .btn--primary:hover {
+        background: #2a2a2a;
+      }
+      .btn--secondary {
+        background: transparent;
+        border: 1.5px solid #d0d0d0;
+        color: #222;
+        font-weight: 500;
+      }
+      .btn--secondary:hover {
+        background: #f7f7f7;
+      }
+      .divider {
+        border-top: 1px solid #f0f0f0;
+        margin-bottom: 14px;
+      }
+      .rating {
+        text-align: center;
+      }
+      .rating__text {
+        font-size: 0.78rem;
+        color: #888;
+        line-height: 1.5;
+      }
+      .rating__link {
+        background: #fff8e1;
+        border: 1px solid #f0d060;
+        color: #7a5c00;
+        border-radius: 99px;
+        padding: 5px 14px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 8px;
+      }
+      .footer {
+        margin-top: 10px;
+        text-align: center;
+        font-size: 0.68rem;
+        color: #d0d0d0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="brand">
+        <span class="brand__icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="1.5" y="3" width="9" height="1.4" rx="0.7" fill="currentColor"></rect>
+            <rect x="1.5" y="7" width="9" height="1.4" rx="0.7" fill="currentColor"></rect>
+            <rect x="1.5" y="11" width="9" height="1.4" rx="0.7" fill="currentColor"></rect>
+            <path d="M9.8 4.5L15.5 8.9L9.8 13.3V4.5Z" fill="currentColor"></path>
+          </svg>
+        </span>
+        <span>U2</span>
+        <span id="popupVersion" class="version"></span>
+      </div>
+    </div>
+
+    <section id="statusCard" class="status-card">
+      <div id="statusTitle" class="status-title"></div>
+      <div id="statusSub" class="status-sub"></div>
+    </section>
+
+    <section id="statsRow" class="stats-row" style="display: none">
+      <div class="stat-tile">
+        <div id="videosSummarizedValue" class="stat-value">0</div>
+        <div class="stat-label">videos summarized</div>
+      </div>
+      <div class="stat-tile">
+        <div id="daysWithU2Value" class="stat-value">1</div>
+        <div class="stat-label">days with U2</div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="openSettings" class="btn btn--primary" type="button">⚙ Open Settings</button>
+      <button id="openYoutube" class="btn btn--secondary" type="button"><span style="color: #ff0000; margin-right: 6px; font-size: 11px; vertical-align: middle;">▸</span>Open YouTube</button>
+    </section>
+
+    <section id="ratingSection" style="display: none">
+      <div class="divider"></div>
+      <div class="rating">
+        <div class="rating__text">Enjoying U2? A quick rating helps others discover it.</div>
+        <a id="rateLink" class="rating__link" target="_blank" rel="noopener noreferrer">⭐ Rate U2 on Chrome Web Store</a>
+      </div>
+    </section>
+
+    <div class="footer">Made with ❤️ · Your API key never leaves your browser</div>
+
+    <script src="./popup.js" type="module"></script>
+  </body>
+</html>

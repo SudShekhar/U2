@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>U2 Settings</title>
+    <style>
+      :root {
+        --bg: #f7f8fc;
+        --panel: #ffffff;
+        --text: #0f172a;
+        --muted: #5b6475;
+        --line: #dbe2ee;
+        --line-strong: #c4cfdf;
+        --accent: #2563eb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        background: linear-gradient(180deg, #eef3fb 0%, var(--bg) 100%);
+        color: var(--text);
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 24px auto 40px;
+        padding: 0 20px;
+      }
+      .settings-hero {
+        margin-top: 24px;
+        margin-bottom: 24px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 34px;
+        letter-spacing: -0.02em;
+      }
+      .subtitle {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 16px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 18px;
+        margin-top: 18px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      }
+      .usage-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 18px 20px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+        margin-bottom: 20px;
+        border: 1px solid var(--line);
+      }
+      .usage-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #0f0f0f;
+        margin-bottom: 14px;
+      }
+      .usage-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .usage-stat {
+        background: #f7f8fc;
+        border-radius: 8px;
+        padding: 10px 12px;
+      }
+      .usage-stat__value {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #0f0f0f;
+      }
+      .usage-stat__label {
+        font-size: 0.7rem;
+        color: #888;
+        margin-top: 2px;
+      }
+      .usage-footnote {
+        font-size: 0.72rem;
+        color: #bbb;
+        text-align: right;
+        margin-top: 10px;
+      }
+      .usage-reset-wrap {
+        margin-top: 10px;
+        text-align: right;
+      }
+      .usage-reset-link {
+        border: none;
+        background: transparent;
+        padding: 0;
+        font-size: 0.72rem;
+        color: #ccc;
+        cursor: pointer;
+      }
+      .usage-reset-confirm {
+        font-size: 0.72rem;
+        color: #9ca3af;
+      }
+      .usage-reset-confirm button {
+        border: none;
+        background: transparent;
+        font-size: 0.72rem;
+        color: #64748b;
+        cursor: pointer;
+        padding: 0;
+      }
+      h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .rows {
+        margin-top: 14px;
+        display: grid;
+        gap: 10px;
+      }
+      .onboarding {
+        margin-top: 18px;
+        background: #0f172a;
+        color: #ffffff;
+        border-radius: 14px;
+        padding: 14px 16px;
+        display: none;
+        align-items: start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .onboarding p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .onboarding button {
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 8px;
+        background: transparent;
+        color: #fff;
+        cursor: pointer;
+        padding: 4px 10px;
+        font-size: 12px;
+      }
+      .provider-section {
+        margin-top: 14px;
+      }
+      .active-provider-row {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fbfdff;
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .active-provider-label {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .active-provider-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .active-provider-model {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .expand-link {
+        margin-top: 10px;
+        border: none;
+        background: transparent;
+        color: var(--accent);
+        cursor: pointer;
+        font-size: 13px;
+        padding: 0;
+      }
+      .provider-card {
+        border-radius: 12px;
+        border: 1px solid #e8e8e8;
+        padding: 0;
+        overflow: hidden;
+        margin-bottom: 12px;
+        background: #fff;
+      }
+      .provider-card.dragging {
+        opacity: 0.5;
+        border-color: var(--accent);
+      }
+      .provider-card__header {
+        width: 100%;
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #ffffff;
+      }
+      .provider-card__drag {
+        border: none;
+        background: transparent;
+        color: #ccc;
+        font-size: 1rem;
+        cursor: grab;
+        line-height: 1;
+        flex-shrink: 0;
+      }
+      .provider-card__name {
+        font-weight: 700;
+        font-size: 0.95rem;
+        min-width: 90px;
+      }
+      .provider-card__model {
+        flex: 1;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 0.82rem;
+        background: #fafafa;
+      }
+      .provider-card__status {
+        flex-shrink: 0;
+        font-size: 0.72rem;
+        border-radius: 99px;
+        padding: 3px 10px;
+      }
+      .provider-card__status.is-configured {
+        color: #1a7a3c;
+        background: #f0faf4;
+      }
+      .provider-card__status.is-empty {
+        color: #888;
+        background: #f5f5f5;
+      }
+      .provider-card__manage {
+        border: none;
+        background: transparent;
+        font-size: 0.78rem;
+        color: #3a5bd9;
+        cursor: pointer;
+        flex-shrink: 0;
+        margin-left: 8px;
+      }
+      .provider-card__panel {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.25s ease;
+        background: #fafafa;
+        border-top: 1px solid #f0f0f0;
+      }
+      .provider-card__panel.is-open {
+        max-height: 300px;
+      }
+      .provider-card__panel-inner {
+        padding: 16px 18px;
+      }
+      .provider-card__key-label {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 6px;
+      }
+      .provider-card__key-row {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .provider-card__input-wrap {
+        position: relative;
+        flex: 1;
+      }
+      .provider-card__key-input {
+        width: 100%;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 8px 36px 8px 12px;
+        font-size: 0.85rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .provider-card__eye-toggle {
+        border: none;
+        background: transparent;
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #aaa;
+        cursor: pointer;
+        padding: 0;
+        line-height: 1;
+      }
+      .provider-card__info-btn {
+        border: none;
+        background: transparent;
+        font-size: 0.85rem;
+        color: #bbb;
+        cursor: pointer;
+        line-height: 1;
+        padding: 2px 3px;
+      }
+      .info-btn {
+        border: none;
+        background: transparent;
+        color: #64748b;
+        cursor: pointer;
+        font-size: 15px;
+        line-height: 1;
+        padding: 2px 3px;
+      }
+      .provider-card__info-btn:hover {
+        color: #334155;
+      }
+      .key-popover {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        width: 260px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+        padding: 10px;
+        display: none;
+        z-index: 10;
+      }
+      .key-popover.is-open {
+        display: block;
+      }
+      .key-popover p {
+        margin: 0 0 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .key-popover a {
+        font-size: 12px;
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .provider-card__status-line {
+        margin-top: 8px;
+        font-size: 0.75rem;
+        color: #aaa;
+      }
+      .provider-card__security-toggle {
+        margin-top: 8px;
+        border: none;
+        background: transparent;
+        padding: 0;
+        font-size: 0.72rem;
+        color: #ccc;
+        cursor: pointer;
+      }
+      .provider-card__security-body {
+        display: none;
+        margin-top: 6px;
+      }
+      .provider-card__security-body.is-open {
+        display: block;
+      }
+      .provider-card__security-body p {
+        margin: 0 0 6px;
+        font-size: 0.72rem;
+        color: #8b909c;
+        line-height: 1.4;
+      }
+      .provider-card__security-body a {
+        font-size: 0.75rem;
+        color: #3a5bd9;
+        text-decoration: none;
+      }
+      .provider-card__security-body a:hover {
+        text-decoration: underline;
+      }
+      .prompt-table {
+        margin-top: 12px;
+        display: grid;
+        gap: 10px;
+      }
+      .prompt-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border: 1px solid var(--line);
+        background: #fbfdff;
+        border-radius: 12px;
+        padding: 10px 12px;
+      }
+      .prompt-row.dragging {
+        opacity: 0.5;
+        border-color: var(--accent);
+      }
+      .prompt-title {
+        font-weight: 600;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 34px;
+        width: 220px;
+        flex: 0 0 220px;
+      }
+      .prompt-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        opacity: 0;
+        transition: opacity 0.12s ease;
+        margin-left: auto;
+      }
+      .prompt-row:hover .prompt-actions,
+      .prompt-row:focus-within .prompt-actions {
+        opacity: 1;
+      }
+      .set-active-btn {
+        border: 1px solid #ddd;
+        background: #fff;
+        color: #334155;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        padding: 3px 10px;
+        cursor: pointer;
+      }
+      .delete-btn {
+        border: none;
+        background: transparent;
+        color: #e05;
+        font-size: 0.75rem;
+        padding: 3px 2px;
+        cursor: pointer;
+      }
+      .prompt-text {
+        color: var(--muted);
+        font-size: 13px;
+        flex: 1;
+      }
+      .prompt-text--hidden {
+        display: inline-block;
+        min-height: 34px;
+      }
+      .prompt-text textarea {
+        min-height: 96px;
+        font-size: 13px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #3a5bd9;
+        background: #e8f0fe;
+      }
+      .add-prompt {
+        border: 1.5px dashed #c0c8e0;
+        border-radius: 8px;
+        background: #fff;
+        color: #3a5bd9;
+        font-size: 0.85rem;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      .add-prompt:hover {
+        background: #f0f4ff;
+      }
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.35);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        padding: 16px;
+      }
+      .modal-backdrop.is-open {
+        display: flex;
+      }
+      .modal {
+        width: min(720px, 100%);
+        min-width: 640px;
+        max-width: 720px;
+        border-radius: 16px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+        padding: 28px 32px;
+      }
+      .modal-title {
+        margin: 0 0 14px;
+        font-size: 22px;
+        letter-spacing: -0.01em;
+      }
+      .modal-subtitle {
+        margin: 0 0 16px;
+        font-size: 0.8rem;
+        color: #666;
+      }
+      .vars-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 6px;
+      }
+      .vars-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+      }
+      .var-pill {
+        background: #f0f4ff;
+        color: #3a5bd9;
+        border: 1px solid #c5d0f5;
+        border-radius: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.78rem;
+        padding: 3px 10px;
+        cursor: pointer;
+      }
+      .modal-grid {
+        display: grid;
+        gap: 12px;
+      }
+      #promptTitleInput {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      #promptTextInput {
+        min-height: 260px;
+        max-height: 400px;
+        overflow-y: auto;
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 0.85rem;
+        line-height: 1.6;
+        resize: vertical;
+      }
+      .modal-actions {
+        margin-top: 14px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+      .modal-footnote {
+        margin-top: 10px;
+        font-size: 0.7rem;
+        color: #bbb;
+        text-align: left;
+      }
+      .btn-secondary {
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: #fff;
+        color: #0f172a;
+        font-size: 14px;
+        padding: 9px 14px;
+        cursor: pointer;
+      }
+      .btn-primary {
+        border: none;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 14px;
+        padding: 10px 16px;
+        cursor: pointer;
+      }
+      .field-error {
+        color: #b91c1c;
+        font-size: 12px;
+        min-height: 16px;
+      }
+      select, input[type="text"], input[type="password"], textarea {
+        width: 100%;
+        border: 1px solid var(--line-strong);
+        background: #fff;
+        color: #0f172a;
+        border-radius: 10px;
+        font-size: 14px;
+        padding: 9px 10px;
+      }
+      textarea {
+        min-height: 170px;
+        resize: vertical;
+      }
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+      .field label {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .actions {
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .save-reminder {
+        width: 100%;
+        background: #fffbeb;
+        border: 1px solid #f0d070;
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin-bottom: 12px;
+        font-size: 0.8rem;
+        color: #7a5c00;
+      }
+      .save {
+        border: none;
+        border-radius: 10px;
+        background: #0f172a;
+        color: #fff;
+        font-size: 14px;
+        padding: 10px 16px;
+        cursor: pointer;
+      }
+      .status {
+        color: #0b7a43;
+        font-size: 14px;
+      }
+      @media (max-width: 900px) {
+        .provider-card__header {
+          flex-wrap: wrap;
+          row-gap: 10px;
+        }
+        .provider-card__name {
+          min-width: auto;
+        }
+        .prompt-row {
+          flex-wrap: wrap;
+        }
+        .prompt-title {
+          width: auto;
+          flex: 1;
+        }
+        .prompt-actions {
+          width: 100%;
+          opacity: 1;
+          margin-left: 40px;
+        }
+      }
+      @media (max-width: 600px) {
+        .provider-card__header {
+          padding: 12px 14px;
+        }
+        .provider-card__panel-inner {
+          padding: 14px;
+        }
+        .provider-card__model {
+          width: 100%;
+          order: 5;
+          flex: 0 0 100%;
+        }
+      }
+      @media (max-width: 680px) {
+        .modal {
+          width: 95vw;
+          min-width: 0;
+          max-width: 95vw;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="settings-hero">
+        <h1>U2 Settings</h1>
+        <p class="subtitle">You're in control — use your own AI keys and prompts to summarize any YouTube video your way.</p>
+      </div>
+      <div id="usageCard" class="usage-card" style="display: none;">
+        <div class="usage-title">Your Usage</div>
+        <div class="usage-grid">
+          <div class="usage-stat">
+            <div id="usageVideos" class="usage-stat__value">0</div>
+            <div class="usage-stat__label">Unique Videos Summarized</div>
+          </div>
+          <div class="usage-stat">
+            <div id="usageTranscripts" class="usage-stat__value">0</div>
+            <div class="usage-stat__label">transcripts opened</div>
+          </div>
+          <div class="usage-stat">
+            <div id="usageMemberSince" class="usage-stat__value">-</div>
+            <div class="usage-stat__label">first used</div>
+          </div>
+          <div class="usage-stat">
+            <div id="usageSuccessRate" class="usage-stat__value">-</div>
+            <div class="usage-stat__label">summary success rate</div>
+          </div>
+        </div>
+        <div class="usage-footnote">All stats are stored locally on your device and never shared.</div>
+        <div class="usage-reset-wrap">
+          <button id="usageResetLink" type="button" class="usage-reset-link">Reset usage stats</button>
+          <span id="usageResetConfirm" class="usage-reset-confirm" style="display: none;">
+            Are you sure? This cannot be undone.
+            <button id="usageResetYes" type="button">[Yes, reset]</button>
+            <button id="usageResetCancel" type="button">[Cancel]</button>
+          </span>
+        </div>
+      </div>
+      <div id="onboardingBanner" class="onboarding">
+        <p><strong>Welcome to U2</strong> · You're 2 minutes away from summarizing any YouTube video.<br/>1. Add your API key below → 2. Choose your model → 3. Hit Summarize on any video.</p>
+        <button id="onboardingDismiss" type="button">Dismiss</button>
+      </div>
+
+      <div class="card">
+        <h2>Providers</h2>
+        <div class="provider-section">
+          <div id="activeProvider"></div>
+          <button id="providerExpandToggle" type="button" class="expand-link"></button>
+          <div id="providerRows" class="rows"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Prompts</h2>
+        <p class="hint">The prompt used when generating summaries.</p>
+        <div id="promptRows" class="prompt-table"></div>
+        <div style="margin-top: 12px;">
+          <button type="button" class="add-prompt" id="addPrompt">Add New Prompt</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div class="save-reminder">ⓘ <strong>Remember to save your changes.</strong> After saving, reload any open YouTube tabs for the new settings to take effect.</div>
+        <button class="save" id="save">Save Settings</button>
+        <span id="status" class="status"></span>
+      </div>
+    </div>
+      <div id="promptModal" class="modal-backdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="promptModalTitle">
+        <h3 id="promptModalTitle" class="modal-title">Add New Prompt</h3>
+        <p class="modal-subtitle">Prompts tell the AI how to summarize. Use the variables below to include the video content.</p>
+        <div class="vars-label">Available variables</div>
+        <div class="vars-row">
+          <button id="promptVarTranscript" type="button" class="var-pill" title="Inserts the full video transcript - required for summarization">{Transcript}</button>
+          <button id="promptVarVideoTitle" type="button" class="var-pill" title="Inserts the YouTube video title - optional, adds context">{videoTitle}</button>
+        </div>
+        <div class="modal-grid">
+          <div class="field">
+            <label for="promptTitleInput">Prompt title</label>
+            <input id="promptTitleInput" type="text" placeholder="Example: Concise Bullet Summary" />
+          </div>
+          <div class="field">
+            <label for="promptTextInput">Prompt text</label>
+            <textarea id="promptTextInput" placeholder="Example:
+
+You are the world's smartest video summarizer.
+
+Video title: {videoTitle}
+Transcript: {Transcript}
+
+Give me a concise, well-structured summary with:
+- The core topic in one sentence
+- 5 key takeaways as bullet points
+- Any important names, tools, or resources mentioned"></textarea>
+          </div>
+        </div>
+        <div id="promptModalError" class="field-error"></div>
+        <p class="modal-footnote">Prompts are saved locally and never sent anywhere except your chosen AI provider.</p>
+        <div class="modal-actions">
+          <button id="promptModalCancel" type="button" class="btn-secondary">Cancel</button>
+          <button id="promptModalSubmit" type="button" class="btn-primary">Add Prompt</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>

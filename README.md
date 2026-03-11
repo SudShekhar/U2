@@ -3,6 +3,10 @@
 > Summarize any YouTube video using your own AI API key.  
 > No subscription. No account. No data sent to our servers.
 
+<p align="center">
+  <img src="./screenshots/U2-Hero.png" alt="U2 hero preview" width="900" />
+</p>
+
 ## What is U2?
 
 U2 is a free, open-source Chrome extension that lets you summarize

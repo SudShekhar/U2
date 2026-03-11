@@ -26,5 +26,5 @@ U2 uses device-bound AES-GCM encryption for stored API keys.
 
 ## Reporting a Vulnerability
 
-Please email [YOUR_SECURITY_EMAIL] rather than opening a public issue.
+Please email sudshekharapps@gmail.com rather than opening a public issue.
 We aim to respond within 48 hours.
